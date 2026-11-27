@@ -194,5 +194,10 @@ it is run without system include paths (see Scope and method).
 
 ## Verification status
 
-All batches pass `make` (no warnings) and `make test`. The firmware has not
-yet been re-flashed and checked on the NUCLEO-F429ZI after these changes.
+All batches pass `make` (no warnings) and `make test`. The final firmware
+(`5033a4e`) was flashed to the NUCLEO-F429ZI on 2026-11-27 and checked over
+the serial port: it boots, reads the factory calibration, measures sensor
+noise, and streams samples with the filter gain converging to the predicted
+steady-state value (K = 0.1075). The `+`, `-`, `R` and `r` commands all
+retune the filter as expected, exercising the restructured UART receive and
+float printing code.
