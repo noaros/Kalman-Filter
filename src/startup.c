@@ -78,7 +78,7 @@ typedef void (*vector_t)(void);
  * keep it at the start of flash and safe from --gc-sections.
  */
 __attribute__((section(".isr_vector"), used))
-const vector_t vector_table[16 + NUM_IRQS] = {
+static const vector_t vector_table[16 + NUM_IRQS] = {
     [0]  = (vector_t)&_estack,     /* initial main stack pointer        */
     [1]  = Reset_Handler,          /* exception 1: reset                */
     [2]  = NMI_Handler,            /* 2: non-maskable interrupt         */
@@ -116,14 +116,19 @@ void Reset_Handler(void)
     isb();
 
     /* 2. Copy initialised data from flash to RAM. */
-    uint32_t *src = &_sidata;
-    for (uint32_t *dst = &_sdata; dst < &_edata; ) {
-        *dst++ = *src++;
+    const uint32_t *src = &_sidata;
+    uint32_t *dst = &_sdata;
+    while (dst < &_edata) {
+        *dst = *src;
+        dst++;
+        src++;
     }
 
     /* 3. Zero the .bss section. */
-    for (uint32_t *dst = &_sbss; dst < &_ebss; ) {
-        *dst++ = 0;
+    dst = &_sbss;
+    while (dst < &_ebss) {
+        *dst = 0u;
+        dst++;
     }
 
     /* 4. Run the application. Embedded main() should never return; if it

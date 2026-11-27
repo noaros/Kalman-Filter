@@ -5,6 +5,7 @@
 #    make            build build/kalman.elf, .bin and .hex
 #    make flash      program the board via ST-LINK (STM32CubeProgrammer CLI)
 #    make test       build and run the Kalman filter unit test on the host
+#    make equiv      compare src/uart.c with its pre-MISRA version (75b224c)
 #    make size       show flash/RAM usage per section
 #    make disasm     write a full disassembly to build/kalman.lst
 #    make clean      delete build/
@@ -84,7 +85,7 @@ FLASHER ?= STM32_Programmer_CLI
 
 # =============================================================================
 
-.PHONY: all flash test size disasm clean
+.PHONY: all flash test equiv size disasm clean
 
 all: $(BUILD)/$(TARGET).elf $(BUILD)/$(TARGET).bin $(BUILD)/$(TARGET).hex
 
@@ -123,6 +124,11 @@ $(BUILD)/test_kalman: test/test_kalman.c src/kalman.c src/kalman.h | $(BUILD)
 
 test: $(BUILD)/test_kalman
 	./$(BUILD)/test_kalman
+
+# Differential test for the MISRA rework of uart.c: old and new versions on
+# the same 6+ million inputs must produce identical output (needs git).
+equiv:
+	HOSTCC=$(HOSTCC) sh test/uart_equiv/run.sh
 
 clean:
 	rm -rf $(BUILD)

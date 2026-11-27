@@ -36,8 +36,8 @@
 #include <stdint.h>
 
 /* "Read/write" and "read-only" markers, purely documentary. */
-#define __IO volatile
-#define __I  volatile const
+#define REG_RW volatile
+#define REG_RO volatile const
 
 /* ========================================================================
  *  Memory map (RM0090 section 2.3, table 1)
@@ -56,23 +56,23 @@
  *  reads return zero.
  * ======================================================================== */
 typedef struct {
-    __IO uint32_t CR;          /* 0x00 clock control                       */
-    __IO uint32_t PLLCFGR;     /* 0x04 PLL configuration                   */
-    __IO uint32_t CFGR;        /* 0x08 clock configuration                 */
-    __IO uint32_t CIR;         /* 0x0C clock interrupt                     */
-    __IO uint32_t AHB1RSTR;    /* 0x10 AHB1 peripheral reset               */
-    __IO uint32_t AHB2RSTR;    /* 0x14 AHB2 peripheral reset               */
-    __IO uint32_t AHB3RSTR;    /* 0x18 AHB3 peripheral reset               */
+    REG_RW uint32_t CR;          /* 0x00 clock control                       */
+    REG_RW uint32_t PLLCFGR;     /* 0x04 PLL configuration                   */
+    REG_RW uint32_t CFGR;        /* 0x08 clock configuration                 */
+    REG_RW uint32_t CIR;         /* 0x0C clock interrupt                     */
+    REG_RW uint32_t AHB1RSTR;    /* 0x10 AHB1 peripheral reset               */
+    REG_RW uint32_t AHB2RSTR;    /* 0x14 AHB2 peripheral reset               */
+    REG_RW uint32_t AHB3RSTR;    /* 0x18 AHB3 peripheral reset               */
     uint32_t      RESERVED0;   /* 0x1C                                     */
-    __IO uint32_t APB1RSTR;    /* 0x20 APB1 peripheral reset               */
-    __IO uint32_t APB2RSTR;    /* 0x24 APB2 peripheral reset               */
+    REG_RW uint32_t APB1RSTR;    /* 0x20 APB1 peripheral reset               */
+    REG_RW uint32_t APB2RSTR;    /* 0x24 APB2 peripheral reset               */
     uint32_t      RESERVED1[2];/* 0x28-0x2C                                */
-    __IO uint32_t AHB1ENR;     /* 0x30 AHB1 peripheral clock enable        */
-    __IO uint32_t AHB2ENR;     /* 0x34 AHB2 peripheral clock enable        */
-    __IO uint32_t AHB3ENR;     /* 0x38 AHB3 peripheral clock enable        */
+    REG_RW uint32_t AHB1ENR;     /* 0x30 AHB1 peripheral clock enable        */
+    REG_RW uint32_t AHB2ENR;     /* 0x34 AHB2 peripheral clock enable        */
+    REG_RW uint32_t AHB3ENR;     /* 0x38 AHB3 peripheral clock enable        */
     uint32_t      RESERVED2;   /* 0x3C                                     */
-    __IO uint32_t APB1ENR;     /* 0x40 APB1 peripheral clock enable        */
-    __IO uint32_t APB2ENR;     /* 0x44 APB2 peripheral clock enable        */
+    REG_RW uint32_t APB1ENR;     /* 0x40 APB1 peripheral clock enable        */
+    REG_RW uint32_t APB2ENR;     /* 0x44 APB2 peripheral clock enable        */
 } RCC_TypeDef;
 
 #define RCC ((RCC_TypeDef *)(AHB1PERIPH_BASE + 0x3800UL))  /* 0x40023800 */
@@ -95,12 +95,12 @@ typedef struct {
  *  caches). At 16 MHz zero wait states are allowed (RM0090 table 11).
  * ======================================================================== */
 typedef struct {
-    __IO uint32_t ACR;         /* 0x00 access control                      */
-    __IO uint32_t KEYR;        /* 0x04 key                                 */
-    __IO uint32_t OPTKEYR;     /* 0x08 option key                          */
-    __IO uint32_t SR;          /* 0x0C status                              */
-    __IO uint32_t CR;          /* 0x10 control                             */
-    __IO uint32_t OPTCR;       /* 0x14 option control                      */
+    REG_RW uint32_t ACR;         /* 0x00 access control                      */
+    REG_RW uint32_t KEYR;        /* 0x04 key                                 */
+    REG_RW uint32_t OPTKEYR;     /* 0x08 option key                          */
+    REG_RW uint32_t SR;          /* 0x0C status                              */
+    REG_RW uint32_t CR;          /* 0x10 control                             */
+    REG_RW uint32_t OPTCR;       /* 0x14 option control                      */
 } FLASH_TypeDef;
 
 #define FLASH ((FLASH_TypeDef *)(AHB1PERIPH_BASE + 0x3C00UL)) /* 0x40023C00 */
@@ -117,15 +117,15 @@ typedef struct {
  *  and 4 bits in AFR[0] (pins 0-7) or AFR[1] (pins 8-15).
  * ======================================================================== */
 typedef struct {
-    __IO uint32_t MODER;       /* 0x00 mode: 00 in, 01 out, 10 AF, 11 analog */
-    __IO uint32_t OTYPER;      /* 0x04 output type: 0 push-pull, 1 open-drain */
-    __IO uint32_t OSPEEDR;     /* 0x08 output slew rate                       */
-    __IO uint32_t PUPDR;       /* 0x0C pull: 00 none, 01 up, 10 down          */
-    __I  uint32_t IDR;         /* 0x10 input data                             */
-    __IO uint32_t ODR;         /* 0x14 output data                            */
-    __IO uint32_t BSRR;        /* 0x18 bit set (low 16) / reset (high 16)     */
-    __IO uint32_t LCKR;        /* 0x1C configuration lock                     */
-    __IO uint32_t AFR[2];      /* 0x20 AFRL, 0x24 AFRH alternate function     */
+    REG_RW uint32_t MODER;       /* 0x00 mode: 00 in, 01 out, 10 AF, 11 analog */
+    REG_RW uint32_t OTYPER;      /* 0x04 output type: 0 push-pull, 1 open-drain */
+    REG_RW uint32_t OSPEEDR;     /* 0x08 output slew rate                       */
+    REG_RW uint32_t PUPDR;       /* 0x0C pull: 00 none, 01 up, 10 down          */
+    REG_RO uint32_t IDR;         /* 0x10 input data                             */
+    REG_RW uint32_t ODR;         /* 0x14 output data                            */
+    REG_RW uint32_t BSRR;        /* 0x18 bit set (low 16) / reset (high 16)     */
+    REG_RW uint32_t LCKR;        /* 0x1C configuration lock                     */
+    REG_RW uint32_t AFR[2];      /* 0x20 AFRL, 0x24 AFRH alternate function     */
 } GPIO_TypeDef;
 
 #define GPIOA ((GPIO_TypeDef *)(AHB1PERIPH_BASE + 0x0000UL)) /* 0x40020000 */
@@ -146,13 +146,13 @@ typedef struct {
  *  USART (RM0090 section 30.6)
  * ======================================================================== */
 typedef struct {
-    __IO uint32_t SR;          /* 0x00 status                              */
-    __IO uint32_t DR;          /* 0x04 data (TX on write, RX on read)      */
-    __IO uint32_t BRR;         /* 0x08 baud rate                           */
-    __IO uint32_t CR1;         /* 0x0C control 1                           */
-    __IO uint32_t CR2;         /* 0x10 control 2                           */
-    __IO uint32_t CR3;         /* 0x14 control 3                           */
-    __IO uint32_t GTPR;        /* 0x18 guard time / prescaler              */
+    REG_RW uint32_t SR;          /* 0x00 status                              */
+    REG_RW uint32_t DR;          /* 0x04 data (TX on write, RX on read)      */
+    REG_RW uint32_t BRR;         /* 0x08 baud rate                           */
+    REG_RW uint32_t CR1;         /* 0x0C control 1                           */
+    REG_RW uint32_t CR2;         /* 0x10 control 2                           */
+    REG_RW uint32_t CR3;         /* 0x14 control 3                           */
+    REG_RW uint32_t GTPR;        /* 0x18 guard time / prescaler              */
 } USART_TypeDef;
 
 #define USART3 ((USART_TypeDef *)(APB1PERIPH_BASE + 0x4800UL)) /* 0x40004800 */
@@ -169,27 +169,27 @@ typedef struct {
  *  ADC (RM0090 section 13.13)
  * ======================================================================== */
 typedef struct {
-    __IO uint32_t SR;          /* 0x00 status                              */
-    __IO uint32_t CR1;         /* 0x04 control 1                           */
-    __IO uint32_t CR2;         /* 0x08 control 2                           */
-    __IO uint32_t SMPR1;       /* 0x0C sample time, channels 10..18        */
-    __IO uint32_t SMPR2;       /* 0x10 sample time, channels 0..9          */
-    __IO uint32_t JOFR[4];     /* 0x14-0x20 injected channel offsets       */
-    __IO uint32_t HTR;         /* 0x24 watchdog high threshold             */
-    __IO uint32_t LTR;         /* 0x28 watchdog low threshold              */
-    __IO uint32_t SQR1;        /* 0x2C regular sequence 1 (+ length L)     */
-    __IO uint32_t SQR2;        /* 0x30 regular sequence 2                  */
-    __IO uint32_t SQR3;        /* 0x34 regular sequence 3 (SQ1..SQ6)       */
-    __IO uint32_t JSQR;        /* 0x38 injected sequence                   */
-    __I  uint32_t JDR[4];      /* 0x3C-0x48 injected data                  */
-    __I  uint32_t DR;          /* 0x4C regular data                        */
+    REG_RW uint32_t SR;          /* 0x00 status                              */
+    REG_RW uint32_t CR1;         /* 0x04 control 1                           */
+    REG_RW uint32_t CR2;         /* 0x08 control 2                           */
+    REG_RW uint32_t SMPR1;       /* 0x0C sample time, channels 10..18        */
+    REG_RW uint32_t SMPR2;       /* 0x10 sample time, channels 0..9          */
+    REG_RW uint32_t JOFR[4];     /* 0x14-0x20 injected channel offsets       */
+    REG_RW uint32_t HTR;         /* 0x24 watchdog high threshold             */
+    REG_RW uint32_t LTR;         /* 0x28 watchdog low threshold              */
+    REG_RW uint32_t SQR1;        /* 0x2C regular sequence 1 (+ length L)     */
+    REG_RW uint32_t SQR2;        /* 0x30 regular sequence 2                  */
+    REG_RW uint32_t SQR3;        /* 0x34 regular sequence 3 (SQ1..SQ6)       */
+    REG_RW uint32_t JSQR;        /* 0x38 injected sequence                   */
+    REG_RO uint32_t JDR[4];      /* 0x3C-0x48 injected data                  */
+    REG_RO uint32_t DR;          /* 0x4C regular data                        */
 } ADC_TypeDef;
 
 /* Registers shared by ADC1/2/3 (RM0090 section 13.13.16-18) */
 typedef struct {
-    __I  uint32_t CSR;         /* 0x00 common status                       */
-    __IO uint32_t CCR;         /* 0x04 common control                      */
-    __I  uint32_t CDR;         /* 0x08 common data (dual/triple mode)      */
+    REG_RO uint32_t CSR;         /* 0x00 common status                       */
+    REG_RW uint32_t CCR;         /* 0x04 common control                      */
+    REG_RO uint32_t CDR;         /* 0x08 common data (dual/triple mode)      */
 } ADC_Common_TypeDef;
 
 #define ADC1       ((ADC_TypeDef *)(APB2PERIPH_BASE + 0x2000UL))        /* 0x40012000 */
@@ -228,10 +228,10 @@ typedef struct {
  *  Cortex-M4 core peripherals (PM0214 chapter 4)
  * ======================================================================== */
 typedef struct {
-    __IO uint32_t CTRL;        /* 0x00 control and status                  */
-    __IO uint32_t LOAD;        /* 0x04 reload value (24 bit)               */
-    __IO uint32_t VAL;         /* 0x08 current value                       */
-    __I  uint32_t CALIB;       /* 0x0C calibration                         */
+    REG_RW uint32_t CTRL;        /* 0x00 control and status                  */
+    REG_RW uint32_t LOAD;        /* 0x04 reload value (24 bit)               */
+    REG_RW uint32_t VAL;         /* 0x08 current value                       */
+    REG_RO uint32_t CALIB;       /* 0x0C calibration                         */
 } SysTick_TypeDef;
 
 #define SYSTICK ((SysTick_TypeDef *)0xE000E010UL)
@@ -253,15 +253,15 @@ static inline void isb(void) { __asm volatile ("isb 0xF" ::: "memory"); }
 /* ========================================================================
  *  Compile-time layout checks against RM0090 register maps
  * ======================================================================== */
-_Static_assert(offsetof(RCC_TypeDef, AHB1ENR) == 0x30, "RCC_AHB1ENR offset");
-_Static_assert(offsetof(RCC_TypeDef, APB1ENR) == 0x40, "RCC_APB1ENR offset");
-_Static_assert(offsetof(RCC_TypeDef, APB2ENR) == 0x44, "RCC_APB2ENR offset");
-_Static_assert(offsetof(GPIO_TypeDef, AFR) == 0x20, "GPIO_AFR offset");
-_Static_assert(offsetof(USART_TypeDef, CR1) == 0x0C, "USART_CR1 offset");
-_Static_assert(offsetof(ADC_TypeDef, SMPR1) == 0x0C, "ADC_SMPR1 offset");
-_Static_assert(offsetof(ADC_TypeDef, SQR1) == 0x2C, "ADC_SQR1 offset");
-_Static_assert(offsetof(ADC_TypeDef, SQR3) == 0x34, "ADC_SQR3 offset");
-_Static_assert(offsetof(ADC_TypeDef, DR) == 0x4C, "ADC_DR offset");
-_Static_assert(offsetof(ADC_Common_TypeDef, CCR) == 0x04, "ADC_CCR offset");
+_Static_assert(offsetof(RCC_TypeDef, AHB1ENR) == 0x30u, "RCC_AHB1ENR offset");
+_Static_assert(offsetof(RCC_TypeDef, APB1ENR) == 0x40u, "RCC_APB1ENR offset");
+_Static_assert(offsetof(RCC_TypeDef, APB2ENR) == 0x44u, "RCC_APB2ENR offset");
+_Static_assert(offsetof(GPIO_TypeDef, AFR) == 0x20u, "GPIO_AFR offset");
+_Static_assert(offsetof(USART_TypeDef, CR1) == 0x0Cu, "USART_CR1 offset");
+_Static_assert(offsetof(ADC_TypeDef, SMPR1) == 0x0Cu, "ADC_SMPR1 offset");
+_Static_assert(offsetof(ADC_TypeDef, SQR1) == 0x2Cu, "ADC_SQR1 offset");
+_Static_assert(offsetof(ADC_TypeDef, SQR3) == 0x34u, "ADC_SQR3 offset");
+_Static_assert(offsetof(ADC_TypeDef, DR) == 0x4Cu, "ADC_DR offset");
+_Static_assert(offsetof(ADC_Common_TypeDef, CCR) == 0x04u, "ADC_CCR offset");
 
 #endif /* STM32F429_H */

@@ -126,9 +126,10 @@ arm-none-eabi-objdump -d build/kalman.elf | grep vsqrt   # hardware sqrt in use
 less build/kalman.map                           # where every byte went
 ```
 
-`vector_table` should be at `0x08000000`. The disassembly should contain no
-calls to `__aeabi_d*` (soft double) or `memcpy`/`memset` other than our
-own.
+`vector_table` should be at `0x08000000` (check with `nm`: it is `static`,
+so the map file shows only the `.isr_vector` section there, not the name).
+The disassembly should contain no calls to `__aeabi_d*` (soft double) or
+`memcpy`/`memset` other than our own.
 
 ## 3.4 Debugging
 
