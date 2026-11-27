@@ -26,7 +26,7 @@ void SysTick_Handler(void)  /* overrides the weak alias in startup.c */
 void systick_init(uint32_t core_clock_hz)
 {
     SYSTICK->CTRL = 0;                          /* stop while configuring */
-    SYSTICK->LOAD = core_clock_hz / 1000u - 1u; /* 1 ms period            */
+    SYSTICK->LOAD = (core_clock_hz / 1000u) - 1u; /* 1 ms period          */
     SYSTICK->VAL  = 0;                          /* any write clears count */
     SYSTICK->CTRL = SYSTICK_CTRL_CLKSOURCE      /* run from core clock    */
                   | SYSTICK_CTRL_TICKINT        /* exception on wrap      */

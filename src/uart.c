@@ -45,7 +45,7 @@ void uart_init(uint32_t baud)
      * = f_PCLK / baud. Adding baud/2 rounds to nearest.
      * 16 MHz / 115200 = 138.89 -> 139 -> actual 115108 baud, -0.08 % error
      * (anything under ~2 % is fine for 8N1). */
-    USART3->BRR = (PCLK1_HZ + baud / 2u) / baud;
+    USART3->BRR = (PCLK1_HZ + (baud / 2u)) / baud;
 
     /* Reset defaults already give 8 data bits, no parity, 1 stop bit. */
     USART3->CR1 = USART_CR1_UE | USART_CR1_TE | USART_CR1_RE;
@@ -61,24 +61,27 @@ void uart_putc(char c)
 
 void uart_puts(const char *s)
 {
-    while (*s != '\0') {
-        if (*s == '\n') {
+    for (const char *p = s; *p != '\0'; p++) {
+        if (*p == '\n') {
             uart_putc('\r');
         }
-        uart_putc(*s++);
+        uart_putc(*p);
     }
 }
 
 void uart_put_u32(uint32_t v)
 {
     char buf[10];  /* 4294967295 has 10 digits */
-    unsigned n = 0;
+    unsigned n = 0u;
+    uint32_t rest = v;
     do {
-        buf[n++] = (char)('0' + v % 10u);
-        v /= 10u;
-    } while (v != 0u);
+        buf[n] = (char)('0' + (rest % 10u));
+        n++;
+        rest /= 10u;
+    } while (rest != 0u);
     while (n != 0u) {          /* digits were produced least-significant first */
-        uart_putc(buf[--n]);
+        n--;
+        uart_putc(buf[n]);
     }
 }
 
@@ -118,7 +121,7 @@ static void put_fixed(uint32_t fixed, unsigned decimals)
         uart_putc('.');
         uint32_t frac = fixed % pow10[decimals];
         for (uint32_t div = pow10[decimals - 1u]; div != 0u; div /= 10u) {
-            uart_putc((char)('0' + frac / div));
+            uart_putc((char)('0' + (frac / div)));
             frac %= div;
         }
     }

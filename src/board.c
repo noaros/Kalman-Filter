@@ -34,7 +34,7 @@ void board_init(void)
     /* LEDs: push-pull outputs. Turn them off (BSRR upper half = reset)
      * *before* switching to output mode so they never glitch on. */
     const uint32_t leds[] = { LED_GREEN_PIN, LED_BLUE_PIN, LED_RED_PIN };
-    for (unsigned i = 0; i < sizeof leds / sizeof leds[0]; i++) {
+    for (unsigned i = 0; i < (sizeof(leds) / sizeof(leds[0])); i++) {
         GPIOB->BSRR = 1UL << (leds[i] + 16u);
         GPIOB->OTYPER &= ~(1UL << leds[i]);
         set_2bit_field(&GPIOB->MODER, leds[i], GPIO_MODE_OUTPUT);

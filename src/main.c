@@ -71,7 +71,7 @@
  * Rule of thumb: sqrt(Q) is how far you expect the *true* temperature to
  * move in one sample period. 1e-3 -> ~0.03 C per 100 ms. */
 static const float Q_PRESETS[] = { 1e-6f, 1e-5f, 1e-4f, 1e-3f, 1e-2f, 1e-1f, 1.0f };
-#define NUM_Q_PRESETS   (sizeof Q_PRESETS / sizeof Q_PRESETS[0])
+#define NUM_Q_PRESETS   (sizeof(Q_PRESETS) / sizeof(Q_PRESETS[0]))
 #define Q_PRESET_DEFAULT 3u  /* 1e-3 */
 
 /* ---- State ----------------------------------------------------------- */
@@ -148,7 +148,8 @@ static void calibrate_and_init_filter(void)
     uart_puts(" samples, keep the board still)...\n");
     led_on(LED_BLUE);
 
-    float mean, var;
+    float mean;
+    float var;
     measure_noise(&mean, &var);
     led_off(LED_BLUE);
 
@@ -278,7 +279,7 @@ int main(void)
             /* Innovation gate: y^2 > 9 S  <=>  |y| > 3 sqrt(S). Squared to
              * avoid a sqrt; S is the variance the filter *expected* y to
              * have, so this flags measurements it considers implausible. */
-            led_set(LED_RED, s_kf.y * s_kf.y > INNOV_GATE_SIGMA2 * s_kf.s);
+            led_set(LED_RED, (s_kf.y * s_kf.y) > (INNOV_GATE_SIGMA2 * s_kf.s));
             led_toggle(LED_BLUE);
 
             uart_put_u32(now - start);

@@ -124,10 +124,10 @@ void temp_sensor_init(void)
 
     /* Sanity check: blank calibration reads 0xFFFF or 0x0000, and the
      * sensor slope is positive, so CAL2 must exceed CAL1. */
-    s_cal.factory_cal = s_cal.ts_cal2 > s_cal.ts_cal1
-                     && s_cal.ts_cal2 != 0xFFFFu
-                     && s_cal.vrefint_cal != 0xFFFFu
-                     && s_cal.vrefint_cal != 0u;
+    s_cal.factory_cal = (s_cal.ts_cal2 > s_cal.ts_cal1)
+                     && (s_cal.ts_cal2 != 0xFFFFu)
+                     && (s_cal.vrefint_cal != 0xFFFFu)
+                     && (s_cal.vrefint_cal != 0u);
 
     if (s_cal.factory_cal) {
         /* Two-point linear calibration, with the raw code first rescaled
@@ -148,7 +148,7 @@ void temp_sensor_init(void)
         s_cal.vdda_v = CAL_VDDA_V;
         const float v_per_code = CAL_VDDA_V / 4095.0f;
         s_gain   = v_per_code / TYP_SLOPE_V_PER_C;
-        s_offset = 25.0f - TYP_V25_V / TYP_SLOPE_V_PER_C;
+        s_offset = 25.0f - (TYP_V25_V / TYP_SLOPE_V_PER_C);
     }
 
     (void)adc_convert(ADC_CH_TEMP);  /* discard first sensor conversion */

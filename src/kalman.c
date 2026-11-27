@@ -70,7 +70,7 @@ float kalman1d_step(kalman1d_t *kf, float z)
  */
 float kalman1d_steady_state_variance(float q, float r)
 {
-    return 0.5f * (-q + __builtin_sqrtf(q * q + 4.0f * q * r));
+    return 0.5f * (-q + __builtin_sqrtf((q * q) + (4.0f * q * r)));
 }
 
 float kalman1d_steady_state_gain(float q, float r)
