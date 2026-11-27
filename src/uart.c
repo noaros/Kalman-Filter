@@ -105,53 +105,58 @@ void uart_put_i32(int32_t v)
  * Doing the rounding on the *scaled* integer means 0.9996 with 3 decimals
  * correctly prints "1.000" rather than "0.1000".
  */
+static const uint32_t pow10[] = {
+    1u, 10u, 100u, 1000u, 10000u, 100000u,
+    1000000u, 10000000u, 100000000u, 1000000000u
+};
+
+/* Step 3: print `fixed` / 10^decimals as "int.frac" (decimals <= 9). */
+static void put_fixed(uint32_t fixed, unsigned decimals)
+{
+    uart_put_u32(fixed / pow10[decimals]);
+    if (decimals != 0u) {
+        uart_putc('.');
+        uint32_t frac = fixed % pow10[decimals];
+        for (uint32_t div = pow10[decimals - 1u]; div != 0u; div /= 10u) {
+            uart_putc((char)('0' + frac / div));
+            frac %= div;
+        }
+    }
+}
+
 void uart_put_float(float v, unsigned decimals)
 {
-    static const uint32_t pow10[] = {
-        1u, 10u, 100u, 1000u, 10000u, 100000u,
-        1000000u, 10000000u, 100000000u, 1000000000u
-    };
-    if (decimals > 9u) {
-        decimals = 9u;
-    }
+    const unsigned d = (decimals > 9u) ? 9u : decimals;
     if (v != v) {              /* NaN is the only value not equal to itself */
         uart_puts("nan");
-        return;
-    }
-    if (v < 0.0f) {
-        uart_putc('-');
-        v = -v;
-    }
-    const float scaled = v * (float)pow10[decimals] + 0.5f;
-    if (scaled >= 4294967295.0f) { /* would overflow uint32 */
-        uart_puts("ovf");
-        return;
-    }
-    const uint32_t fixed = (uint32_t)scaled;
-    uart_put_u32(fixed / pow10[decimals]);
-    if (decimals == 0u) {
-        return;
-    }
-    uart_putc('.');
-    uint32_t frac = fixed % pow10[decimals];
-    for (uint32_t div = pow10[decimals - 1u]; div != 0u; div /= 10u) {
-        uart_putc((char)('0' + frac / div));
-        frac %= div;
+    } else {
+        float mag = v;
+        if (v < 0.0f) {
+            uart_putc('-');
+            mag = -v;
+        }
+        const float scaled = mag * (float)pow10[d] + 0.5f;
+        if (scaled >= 4294967295.0f) { /* would overflow uint32 */
+            uart_puts("ovf");
+        } else {
+            put_fixed((uint32_t)scaled, d);
+        }
     }
 }
 
 bool uart_getc_nonblocking(char *out)
 {
+    bool got = false;
     const uint32_t sr = USART3->SR;
-    if ((sr & (USART_SR_RXNE | USART_SR_ORE)) == 0u) {
-        return false;
+    if ((sr & (USART_SR_RXNE | USART_SR_ORE)) != 0u) {
+        /* Reading DR clears RXNE -- and, after SR was read, also clears an
+         * overrun error (ORE). If ORE is left set, reception stalls. */
+        const uint8_t byte = (uint8_t)USART3->DR;  /* keeps the 8 data bits */
+        if ((sr & USART_SR_RXNE) != 0u) {
+            *out = (char)byte;
+            got = true;
+        }
+        /* else: overrun only -- byte lost, error now cleared */
     }
-    /* Reading DR clears RXNE -- and, after SR was read, also clears an
-     * overrun error (ORE). If ORE is left set, reception stalls. */
-    const uint8_t byte = (uint8_t)USART3->DR;  /* keeps the 8 data bits */
-    if ((sr & USART_SR_RXNE) == 0u) {
-        return false;  /* overrun only: byte lost, error now cleared */
-    }
-    *out = (char)byte;
-    return true;
+    return got;
 }

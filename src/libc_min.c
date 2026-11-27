@@ -20,8 +20,8 @@ void *memcpy(void *dst, const void *src, size_t n)
 {
     uint8_t *d = dst;
     const uint8_t *s = src;
-    while (n--) {
-        *d++ = *s++;
+    for (size_t i = 0u; i < n; i++) {
+        d[i] = s[i];
     }
     return dst;
 }
@@ -29,8 +29,8 @@ void *memcpy(void *dst, const void *src, size_t n)
 void *memset(void *dst, int c, size_t n)
 {
     uint8_t *d = dst;
-    while (n--) {
-        *d++ = (uint8_t)c;
+    for (size_t i = 0u; i < n; i++) {
+        d[i] = (uint8_t)c;
     }
     return dst;
 }

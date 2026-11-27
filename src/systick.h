@@ -5,6 +5,7 @@
 #ifndef SYSTICK_H
 #define SYSTICK_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 /** Start a 1 kHz tick interrupt from a core clock of `core_clock_hz`. */
@@ -28,7 +29,7 @@ void SysTick_Handler(void);
  * (Same test as `(int32_t)(now - deadline) >= 0`, without relying on the
  * implementation-defined unsigned-to-signed conversion.)
  */
-static inline int time_reached(uint32_t now, uint32_t deadline)
+static inline bool time_reached(uint32_t now, uint32_t deadline)
 {
     return (now - deadline) < 0x80000000u;
 }

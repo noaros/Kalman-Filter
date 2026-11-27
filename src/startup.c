@@ -116,14 +116,19 @@ void Reset_Handler(void)
     isb();
 
     /* 2. Copy initialised data from flash to RAM. */
-    uint32_t *src = &_sidata;
-    for (uint32_t *dst = &_sdata; dst < &_edata; ) {
-        *dst++ = *src++;
+    const uint32_t *src = &_sidata;
+    uint32_t *dst = &_sdata;
+    while (dst < &_edata) {
+        *dst = *src;
+        dst++;
+        src++;
     }
 
     /* 3. Zero the .bss section. */
-    for (uint32_t *dst = &_sbss; dst < &_ebss; ) {
-        *dst++ = 0;
+    dst = &_sbss;
+    while (dst < &_ebss) {
+        *dst = 0u;
+        dst++;
     }
 
     /* 4. Run the application. Embedded main() should never return; if it
