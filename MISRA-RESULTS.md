@@ -15,7 +15,7 @@ Short summary of the MISRA work on the `misra` branch. The full record
 | Documented deviations | **4** (47 violations): register access through cast addresses (42), `memcpy`/`memset` internals (5), plus the startup loops comparing linker-symbol addresses (Rule 18.3, reported separately by cppcheck) |
 | False positives, with evidence | **14** violations of 3 rules |
 | Unjustified violations left | **0** |
-| Behaviour change | **None.** Machine code was identical for most files. Where it changed, old and new code were compared on more than 5 million inputs with no differences. The firmware was also tested on the NUCLEO-F429ZI board. |
+| Behaviour change | **None.** Machine code was identical for most files. The UART code, which was restructured, was compared with its pre-MISRA version on **6.2 million inputs with no differences** (`make equiv`, test in `test/uart_equiv/`). The other code whose machine code changed (memcpy/memset and startup loops, one calibration subtraction) was checked by inspecting the disassembly. The firmware was also tested on the NUCLEO-F429ZI board. |
 | Code size change | +12 bytes of flash (4460 → 4472 B) |
 
 Progress by batch: 120 → 115 → 98 → 77 → 61 reported, with all 61

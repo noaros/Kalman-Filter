@@ -64,9 +64,32 @@ MISRA C:2012 checker**, with every remaining report justified here.
 
 Every change was checked with the MISRA checker, `make` (no warnings),
 `make test`, and a before/after comparison of the generated machine code.
-Where the machine code changed, old and new versions of the affected
-functions were compared on the host with millions of inputs. The commit
-messages record the details.
+Most object files compiled to identical machine code. Where it changed:
+
+- **`uart.c`** (restructured for 15.5, 17.8, 13.3): a differential test
+  compiles the UART functions from the pre-MISRA commit (`75b224c`) and
+  from the current tree, runs both on the same inputs and requires
+  identical output. Run it with `make equiv`:
+
+  | Function | Cases |
+  |---|---|
+  | `uart_put_float` (incl. NaN, ±inf, −0, overflow, decimals 0..12) | 2,000,000 |
+  | `uart_put_u32` (incl. 0 and UINT32_MAX) | 3,000,000 |
+  | `uart_put_i32` (incl. INT32_MIN) | 1,000,000 |
+  | `uart_puts` (random strings with newlines) | 200,000 |
+  | `uart_getc_nonblocking` (all status flags × data values) | 32,768 |
+  | **Total** | **6,232,768, no differences** |
+
+  Inputs come from a fixed-seed generator, so every run checks the same
+  cases. The test was itself checked by planting five different bugs in
+  `uart.c` (rounding, decimal clamping, newline handling, overrun
+  handling, digit generation); each one was detected.
+- **`libc_min.c`, `startup.c`**: disassembly inspected. The startup loops
+  differ only in register allocation; `memcpy`/`memset` remain plain byte
+  loops with no calls.
+- **`temp_sensor.c`**: one calibration subtraction now runs in float
+  instead of int. Same value, because 16-bit ADC codes and their
+  difference are exact in float. Runs once at start-up.
 
 | Rule | Cat. | Fixed | What it asks / what changed |
 |---|---|---|---|
