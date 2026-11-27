@@ -78,7 +78,7 @@ typedef void (*vector_t)(void);
  * keep it at the start of flash and safe from --gc-sections.
  */
 __attribute__((section(".isr_vector"), used))
-const vector_t vector_table[16 + NUM_IRQS] = {
+static const vector_t vector_table[16 + NUM_IRQS] = {
     [0]  = (vector_t)&_estack,     /* initial main stack pointer        */
     [1]  = Reset_Handler,          /* exception 1: reset                */
     [2]  = NMI_Handler,            /* 2: non-maskable interrupt         */

@@ -13,6 +13,7 @@
  * with a call to... memset(), producing infinite recursion.
  */
 #include <stddef.h>
+#include <string.h>  /* standard prototypes: the compiler checks our definitions against them */
 #include <stdint.h>
 
 void *memcpy(void *dst, const void *src, size_t n)

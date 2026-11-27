@@ -16,6 +16,10 @@ uint32_t millis(void);
 /** Busy-wait for at least `ms` milliseconds. */
 void delay_ms(uint32_t ms);
 
+/** SysTick exception handler: referenced only from the vector table.
+ *  Overrides the weak alias to Default_Handler in startup.c. */
+void SysTick_Handler(void);
+
 /**
  * True once `now` has reached or passed `deadline`, even across the
  * 32-bit wrap-around: the subtraction is done modulo 2^32 and interpreted

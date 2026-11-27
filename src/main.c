@@ -273,7 +273,7 @@ int main(void)
             const float z = temp_sensor_raw_to_celsius(raw);
             last_meas = z;
 
-            kalman1d_step(&s_kf, z);
+            (void)kalman1d_step(&s_kf, z);  /* estimate is read from s_kf below */
 
             /* Innovation gate: y^2 > 9 S  <=>  |y| > 3 sqrt(S). Squared to
              * avoid a sqrt; S is the variance the filter *expected* y to
