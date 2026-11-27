@@ -28,7 +28,7 @@ void uart_init(uint32_t baud)
     /* Route PD8/PD9 to the USART: alternate-function mode, AF7. Pins 8..15
      * use the high AF register AFR[1], 4 bits per pin. */
     const uint32_t pins[] = { UART_TX_PIN, UART_RX_PIN };
-    for (unsigned i = 0; i < 2; i++) {
+    for (unsigned i = 0; i < 2u; i++) {
         const uint32_t p = pins[i];
         GPIOD->AFR[1] = (GPIOD->AFR[1] & ~(0xFUL << ((p - 8u) * 4u)))
                       | (UART_AF << ((p - 8u) * 4u));
@@ -148,10 +148,10 @@ bool uart_getc_nonblocking(char *out)
     }
     /* Reading DR clears RXNE -- and, after SR was read, also clears an
      * overrun error (ORE). If ORE is left set, reception stalls. */
-    const char c = (char)(USART3->DR & 0xFFu);
+    const uint8_t byte = (uint8_t)USART3->DR;  /* keeps the 8 data bits */
     if ((sr & USART_SR_RXNE) == 0u) {
         return false;  /* overrun only: byte lost, error now cleared */
     }
-    *out = c;
+    *out = (char)byte;
     return true;
 }

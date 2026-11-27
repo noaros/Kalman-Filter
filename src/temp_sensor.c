@@ -139,7 +139,7 @@ void temp_sensor_init(void)
         s_cal.vdda_v = CAL_VDDA_V * (float)s_cal.vrefint_cal / s_cal.vrefint_avg;
         const float vdda_scale = (float)s_cal.vrefint_cal / s_cal.vrefint_avg;
         const float c_per_code = (TS_CAL2_TEMP_C - TS_CAL1_TEMP_C)
-                               / (float)(s_cal.ts_cal2 - s_cal.ts_cal1);
+                               / ((float)s_cal.ts_cal2 - (float)s_cal.ts_cal1);
         s_gain   = vdda_scale * c_per_code;
         s_offset = TS_CAL1_TEMP_C - (float)s_cal.ts_cal1 * c_per_code;
     } else {
@@ -161,7 +161,7 @@ uint16_t temp_sensor_read_raw(void)
 
 float temp_sensor_raw_to_celsius(uint16_t raw)
 {
-    return s_gain * (float)raw + s_offset;
+    return (s_gain * (float)raw) + s_offset;
 }
 
 const temp_cal_t *temp_sensor_calibration(void)

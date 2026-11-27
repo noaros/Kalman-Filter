@@ -138,7 +138,7 @@ static void measure_noise(float *mean_out, float *var_out)
         delay_ms(NOISE_SAMPLE_GAP_MS);
     }
     *mean_out = mean;
-    *var_out = m2 / (float)(NOISE_SAMPLES - 1u);  /* unbiased sample variance */
+    *var_out = m2 / ((float)NOISE_SAMPLES - 1.0f);  /* unbiased sample variance */
 }
 
 static void calibrate_and_init_filter(void)

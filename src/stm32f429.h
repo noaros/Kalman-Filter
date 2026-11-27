@@ -253,15 +253,15 @@ static inline void isb(void) { __asm volatile ("isb 0xF" ::: "memory"); }
 /* ========================================================================
  *  Compile-time layout checks against RM0090 register maps
  * ======================================================================== */
-_Static_assert(offsetof(RCC_TypeDef, AHB1ENR) == 0x30, "RCC_AHB1ENR offset");
-_Static_assert(offsetof(RCC_TypeDef, APB1ENR) == 0x40, "RCC_APB1ENR offset");
-_Static_assert(offsetof(RCC_TypeDef, APB2ENR) == 0x44, "RCC_APB2ENR offset");
-_Static_assert(offsetof(GPIO_TypeDef, AFR) == 0x20, "GPIO_AFR offset");
-_Static_assert(offsetof(USART_TypeDef, CR1) == 0x0C, "USART_CR1 offset");
-_Static_assert(offsetof(ADC_TypeDef, SMPR1) == 0x0C, "ADC_SMPR1 offset");
-_Static_assert(offsetof(ADC_TypeDef, SQR1) == 0x2C, "ADC_SQR1 offset");
-_Static_assert(offsetof(ADC_TypeDef, SQR3) == 0x34, "ADC_SQR3 offset");
-_Static_assert(offsetof(ADC_TypeDef, DR) == 0x4C, "ADC_DR offset");
-_Static_assert(offsetof(ADC_Common_TypeDef, CCR) == 0x04, "ADC_CCR offset");
+_Static_assert(offsetof(RCC_TypeDef, AHB1ENR) == 0x30u, "RCC_AHB1ENR offset");
+_Static_assert(offsetof(RCC_TypeDef, APB1ENR) == 0x40u, "RCC_APB1ENR offset");
+_Static_assert(offsetof(RCC_TypeDef, APB2ENR) == 0x44u, "RCC_APB2ENR offset");
+_Static_assert(offsetof(GPIO_TypeDef, AFR) == 0x20u, "GPIO_AFR offset");
+_Static_assert(offsetof(USART_TypeDef, CR1) == 0x0Cu, "USART_CR1 offset");
+_Static_assert(offsetof(ADC_TypeDef, SMPR1) == 0x0Cu, "ADC_SMPR1 offset");
+_Static_assert(offsetof(ADC_TypeDef, SQR1) == 0x2Cu, "ADC_SQR1 offset");
+_Static_assert(offsetof(ADC_TypeDef, SQR3) == 0x34u, "ADC_SQR3 offset");
+_Static_assert(offsetof(ADC_TypeDef, DR) == 0x4Cu, "ADC_DR offset");
+_Static_assert(offsetof(ADC_Common_TypeDef, CCR) == 0x04u, "ADC_CCR offset");
 
 #endif /* STM32F429_H */
