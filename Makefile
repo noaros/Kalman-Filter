@@ -6,6 +6,8 @@
 #    make flash      program the board via ST-LINK (STM32CubeProgrammer CLI)
 #    make test       build and run the Kalman filter unit test on the host
 #    make equiv      compare src/uart.c with its pre-MISRA version (75b224c)
+#    make codecmp    compare machine code, function by function, with a git
+#                    revision (OLD=pre-misra by default; DIFF=1 shows diffs)
 #    make size       show flash/RAM usage per section
 #    make disasm     write a full disassembly to build/kalman.lst
 #    make clean      delete build/
@@ -85,7 +87,7 @@ FLASHER ?= STM32_Programmer_CLI
 
 # =============================================================================
 
-.PHONY: all flash test equiv size disasm clean
+.PHONY: all flash test equiv codecmp size disasm clean
 
 all: $(BUILD)/$(TARGET).elf $(BUILD)/$(TARGET).bin $(BUILD)/$(TARGET).hex
 
@@ -129,6 +131,13 @@ test: $(BUILD)/test_kalman
 # the same 6+ million inputs must produce identical output (needs git).
 equiv:
 	HOSTCC=$(HOSTCC) sh test/uart_equiv/run.sh
+
+# Which functions compile to different machine code than in revision OLD?
+# Identical machine code means unchanged behaviour (see tools/codecmp.py).
+OLD ?= pre-misra
+codecmp: $(OBJS)
+	OBJDUMP=$(OBJDUMP) python3 tools/codecmp.py --old $(OLD) $(if $(DIFF),--diff) \
+	    CROSS=$(CROSS) OPT="$(OPT)"
 
 clean:
 	rm -rf $(BUILD)

@@ -64,7 +64,9 @@ MISRA C:2012 checker**, with every remaining report justified here.
 
 Every change was checked with the MISRA checker, `make` (no warnings),
 `make test`, and a before/after comparison of the generated machine code.
-Most object files compiled to identical machine code. Where it changed:
+`make codecmp` repeats that comparison against the `pre-misra` tag,
+function by function and including relocations and data sections: 28 of
+35 functions and all data are identical. Where the code changed:
 
 - **`uart.c`** (restructured for 15.5, 17.8, 13.3): a differential test
   compiles the UART functions from the pre-MISRA commit (`75b224c`) and

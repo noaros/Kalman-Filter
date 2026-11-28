@@ -23,9 +23,11 @@ remaining reports justified in MISRA.md.
 
 ## Behaviour verification
 
-Comparing the firmware built from the pre-MISRA commit (`75b224c`) with
-the final version, function by function: **every function compiles to
-identical machine code except the 7 below.** Each of those was checked a
+Comparing the firmware built from the pre-MISRA commit (`75b224c`, tag
+`pre-misra`) with the final version, function by function, including
+relocations and all data sections (`make codecmp`, in `tools/codecmp.py`):
+**28 of 35 functions compile to identical machine code, all data is
+identical, and only the 7 functions below differ.** Each of those was checked a
 different way, and the strength of the evidence differs:
 
 | File | Function | Instructions before → after | How it was checked |
